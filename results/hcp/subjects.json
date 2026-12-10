@@ -1,0 +1,35 @@
+{
+ "dev": [
+  "hcp_sub100610"
+ ],
+ "heldout": [
+  "hcp_sub102816",
+  "hcp_sub104416",
+  "hcp_sub105923",
+  "hcp_sub111312",
+  "hcp_sub130114",
+  "hcp_sub115825",
+  "hcp_sub125525",
+  "hcp_sub115017",
+  "hcp_sub111514",
+  "hcp_sub114823"
+ ],
+ "heldout_target": 10,
+ "settings": {
+  "sp6": "6 train + 2 val directions per shell (b=1000/2000/3000, per-shell farthest-point order, seed 42) + 6 b0 of dir95_LR; test = remaining 65 directions",
+  "ss3000": "b=3000 only: 6 train + 2 val directions + 6 b0 (subset of the sp6 input); test = the 22 remaining b=3000 directions"
+ },
+ "reference": "PreQual'd dir96_LR + dir97_LR (193 volumes), independent of the input run; MSMT-CSD + fod2fixel, DTI (b0 + b1000)",
+ "order": [
+  "hcp_sub102816",
+  "hcp_sub104416",
+  "hcp_sub105923",
+  "hcp_sub111312",
+  "hcp_sub130114",
+  "hcp_sub115825",
+  "hcp_sub125525",
+  "hcp_sub115017",
+  "hcp_sub111514",
+  "hcp_sub114823"
+ ]
+}

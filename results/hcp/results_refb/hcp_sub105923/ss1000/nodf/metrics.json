@@ -1,0 +1,261 @@
+{
+ "subject": "hcp_sub105923",
+ "setting": "ss1000",
+ "method": "nodf",
+ "kind": "baseline",
+ "scorer": "hcp_topup/root/midl_paper/eval/score.py (midl_paper/eval/score.py, data paths redirected)",
+ "timing": {
+  "refit": 1496.4,
+  "fodf": 44.9,
+  "fixel": 57.7,
+  "tracking_fod": 5.5,
+  "lobe2": 31.0,
+  "sweep": 1516.5
+ },
+ "refit": {
+  "tissues": [
+   "wm",
+   "csf"
+  ]
+ },
+ "summary": {
+  "acc": 0.007762152235955,
+  "acc_l0": 0.2257133424282074,
+  "f1": 0.1404670049412007,
+  "wm_false": 0.6790293335836967,
+  "cross_false": 0.6716692742034136,
+  "ang_err": 16.870329325358234,
+  "frac_r": NaN,
+  "afd_mae_rel": 0.5508183836936951,
+  "afd_r": 0.03335882087921662,
+  "lobe2_rec": 0.0,
+  "lobe2_rec_weak": 0.0,
+  "fa_mae_wm": null,
+  "md_mae_wm": null,
+  "fa_mae_brain": null,
+  "md_mae_brain": null,
+  "gm_frac_mae_brain": null,
+  "csf_frac_mae_brain": null
+ },
+ "fodf": {
+  "n_vox": 85210,
+  "n_cross": 54898,
+  "n_single": 30296,
+  "acc": 0.007762152235955,
+  "main_peak_err": 55.58366012573242,
+  "detection": 0.09529900303120564,
+  "false_peak": 0.8065261984656794,
+  "cross_2nd_det": 0.0,
+  "single_false_2nd": 0.0,
+  "J": 0.0,
+  "cross_acc": -0.00684171449393034,
+  "cross_matched_err": 16.97837910580634,
+  "n_peaks_mean": 0.9897547236239878,
+  "ref_n_peaks_mean": 2.0093768337049642,
+  "sharpness_ratio": 2.0704089371341388,
+  "n_cc": 2672,
+  "n_cc_single": 1407,
+  "cc_single_false_2nd": 0.0,
+  "cc_ge2": 0.0,
+  "ref_cc_ge2": 0.47342814371257486,
+  "cc_main_peak_err": 24.446186065673828,
+  "acc_l1": 0.007762152235955,
+  "acc_l0": 0.2257133424282074,
+  "region": "25% WM sample (ref FA > 0.2), score_v14 SAMPLE_SEED"
+ },
+ "fixel": {
+  "readout": "refit + fod2fixel (MRtrix defaults) over ref FA>0.2 WM; ref = ref wmfod + fod2fixel; match <= 25 deg",
+  "wm": {
+   "n_vox": 340838,
+   "confusion_ref123_x_method0123": [
+    [
+     284,
+     29775,
+     0,
+     0
+    ],
+    [
+     750,
+     72917,
+     0,
+     0
+    ],
+    [
+     2587,
+     234384,
+     0,
+     0
+    ]
+   ],
+   "count_agreement": 0.08764574372575828,
+   "ref_fixels_matched": 0.09051230926295162,
+   "method_false_fixels_per_vox": 0.6790293335836967,
+   "ang_err_mean": 16.870329325358234,
+   "ang_err_median": 17.948861122131348,
+   "frac_r": NaN,
+   "frac_rmse": 0.7208772897720337,
+   "raw_r": 0.08971823006868362,
+   "disp_rho_dominant": -0.04366353789756313,
+   "disp_rho_dd": -0.04366353789756313,
+   "frac_dd": 0.10602104225467818,
+   "disp_rho_all": -0.04366353789756313,
+   "disp_rho_all_n_unknown": 0,
+   "fixel_precision": 0.31347980980010026,
+   "fixel_recall": 0.09051230926295162,
+   "fixel_f1": 0.1404670049412007,
+   "afd": {
+    "k_scale": 2.533479928970337,
+    "afd_mae_rel": 0.5508183836936951,
+    "afd_r_matched": 0.08971830412429213,
+    "afd_r_with_misses": 0.03335882087921662,
+    "n_matched": 105680
+   }
+  },
+  "crossing": {
+   "n_vox": 310638,
+   "confusion_ref123_x_method0123": [
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     750,
+     72917,
+     0,
+     0
+    ],
+    [
+     2587,
+     234384,
+     0,
+     0
+    ]
+   ],
+   "count_agreement": 0.0,
+   "ref_fixels_matched": 0.08672837416935307,
+   "method_false_fixels_per_vox": 0.6716692742034136,
+   "ang_err_mean": 16.945398584461046,
+   "ang_err_median": 18.045305252075195,
+   "frac_r": NaN,
+   "frac_rmse": 0.7461019158363342,
+   "raw_r": 0.17227694392204285,
+   "disp_rho_dominant": -0.04143821488908446,
+   "disp_rho_dd": -0.04143821488908446,
+   "frac_dd": 0.0937135830130248,
+   "disp_rho_all": -0.04143821488908446,
+   "disp_rho_all_n_unknown": 0,
+   "fixel_precision": 0.3210370288414291,
+   "fixel_recall": 0.08672837416935307,
+   "fixel_f1": 0.13656391324028355,
+   "afd": {
+    "k_scale": 2.7025082111358643,
+    "afd_mae_rel": 0.5110383629798889,
+    "afd_r_matched": 0.17227699120332193,
+    "afd_r_with_misses": 0.014760209032906412,
+    "n_matched": 98655
+   }
+  }
+ },
+ "tracking_fod": {
+  "scale_k": 1.6479301452636719,
+  "rule": "scale_fod.py: median l0 in ref FA>0.2 = ref's"
+ },
+ "lobe2": {
+  "lobe2_rec": 0.0,
+  "lobe2_rec_weak": 0.0,
+  "n_cross": 102176,
+  "n_weak": 20212,
+  "cross_ge2_lobes": 7.829627309740057e-05,
+  "n_lobes_mean": 0.9897370899456929,
+  "definition": "sharp_ho.py on the tracked fODF (fod_tracking.nii), lobes > 0.1, every 3rd WM voxel"
+ },
+ "sweep": {
+  "refit_f2f": {
+   "fmls_peak_value": [
+    0.02,
+    0.04,
+    0.06,
+    0.08,
+    0.1,
+    0.12,
+    0.15,
+    0.2,
+    0.25,
+    0.3,
+    0.4
+   ],
+   "wm_false": [
+    0.6795515758219447,
+    0.6793814070027403,
+    0.6792787189221859,
+    0.679161361115838,
+    0.6790293335836967,
+    0.6788239574225878,
+    0.6785393647421942,
+    0.6778117463428374,
+    0.6763359719280128,
+    0.6734577717273309,
+    0.6633767361620476
+   ],
+   "f1": [
+    0.14050970117368286,
+    0.14047928210021834,
+    0.14047884231483868,
+    0.14047392621626598,
+    0.1404670049412007,
+    0.14045870931595034,
+    0.14044057337550034,
+    0.14039820687903745,
+    0.14027944419762217,
+    0.14007023747081204,
+    0.13924674260033884
+   ],
+   "cross_false": [
+    0.6718849593417419,
+    0.6717465345514715,
+    0.671727219464457,
+    0.6717111235586116,
+    0.6716692742034136,
+    0.6715823563118485,
+    0.6714632466085927,
+    0.6710962599553177,
+    0.6700403685318602,
+    0.6677450923583077,
+    0.65935912541286
+   ],
+   "lobe2_rec": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lobe2_rec_weak": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "checks": {
+  "wm_false_fixel_eq_sweep01": true,
+  "fixel": 0.6790293335836967,
+  "sweep01": 0.6790293335836967
+ }
+}

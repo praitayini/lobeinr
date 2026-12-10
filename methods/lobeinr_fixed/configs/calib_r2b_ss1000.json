@@ -1,0 +1,22 @@
+{
+ "g_data_ss1000": 0.0001019535,
+ "g_data_sp6": 0.000198855,
+ "g_sp6_source": "runs/calib_r2b_ss.json",
+ "ratio": 0.5127027230896885,
+ "lobe_weights": {
+  "LAMBDA_DARD": 6.716e-05,
+  "LAMBDA_DSEP": 0.006716
+ },
+ "log": "$MP/sweep/ss1000_dev/calib/ss",
+ "ss3000_for_comparison": {
+  "g_data_ss3000": 4.391844e-05,
+  "g_data_sp6": 0.000198855,
+  "ratio": 0.22085660405823337,
+  "lobe_weights": {
+   "LAMBDA_DARD": 2.893e-05,
+   "LAMBDA_DSEP": 0.002893
+  },
+  "logs": "$MP/runs/hcp_sub100610/ss3000/calib",
+  "track_first_sp6_reference": 0.000198855
+ }
+}

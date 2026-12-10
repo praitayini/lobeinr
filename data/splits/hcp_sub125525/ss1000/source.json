@@ -1,0 +1,8 @@
+{
+ "from": "$ANGULAR_SR/data_v14/hcp_sub125525/input/sp6",
+ "shell": 1000,
+ "n_input": 14,
+ "n_train": 6,
+ "n_val": 2,
+ "n_test": 22
+}
