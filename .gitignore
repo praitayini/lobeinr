@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+out/
+third_party/*/
+figures/*/fonts/*.otf
+.DS_Store
