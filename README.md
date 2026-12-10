@@ -4,6 +4,12 @@ Code for the MIDL 2027 paper. The repository holds the code that produced every 
 paper, together with the per-subject score tables. From those tables, all numbers and most figures regenerate in a few
 minutes on a CPU.
 
+![Problem and idea](docs/figure1_ms.png)
+
+*Problem and idea. (a) At six directions per shell, MSMT-CSD invents a fiber and misses a weak one that the dense
+reference finds. (b) LobeINR fits one fODF field per subject, learns a weight per shell, and puts the fiber lobes
+inside the loss.*
+
 ## The method in short
 
 Clinical diffusion scans may have only six gradient directions per shell. LobeINR fits one continuous fiber
@@ -17,12 +23,25 @@ orientation distribution function (fODF) field per subject, with no training dat
 - **Lobe layer.** A differentiable, parameter-free layer splits each fODF into up to three Watson lobes, one per
   fiber. Two lobe losses act on these lobes during training, and the lobes are the fixels at test time.
 
+![LobeINR](docs/figure2_ms.png)
+
+*LobeINR. (a) A forward model with a fixed white-matter response and learned diffusivities turns the network's
+outputs into the signal; the data loss learns one noise level per b-value; the lobe losses act through the lobe
+layer. (b) The lobe layer finds up to three Watson lobes per fODF and refines each once.*
+
 Evaluation:
 - **Signal.** Scored on withheld directions.
 - **fODFs, fixels and tractography.** Scored through one MSMT-CSD refit, against a dense reference made from two
   other runs of the same session.
 - **Reliable reference.** Weak crossings are also scored against a reference that keeps only crossings reproduced
   between the two dense runs.
+
+![Results](docs/fig_quant3.png)
+
+*Results on 10 held-out HCP subjects, six directions per shell (SHOREPred: 8 subjects). (a)–(f) One metric per level;
+the arrow gives the better direction; \* marks a significant difference from LobeINR. (g)–(j) Weak second-fiber
+recall against false fixels, and its area within the false-fixel band, for all weak crossings and for weak 45–60°
+crossings (reliable reference).*
 
 ## Repository map
 
