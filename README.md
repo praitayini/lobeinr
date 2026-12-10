@@ -162,3 +162,9 @@ tractography. `stats/make_numbers.py` applies the statistical tests:
 | NeSH, NODF, SHOREPred | `nesh`, `nodf`, `shorepred` |
 | three shells, 6 fitted directions each | `sp6` |
 | one shell, b=1000 | `ss1000` |
+
+## License
+
+No license is granted, so the default copyright applies. To reuse the code, please contact the authors.
+The third-party code fetched by `third_party/fetch.sh` keeps its own license, and so do the PlotNeuralNet styles in
+`figures/diagrams/pnn/` (MIT, see its `LICENSE`).
