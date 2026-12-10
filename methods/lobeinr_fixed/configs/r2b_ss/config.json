@@ -1,0 +1,57 @@
+{
+ "method": "r2b_ss",
+ "label": "R2b single-shell (b=3000 + b0)",
+ "description": "R2b on setting ss3000",
+ "changes_vs_r2b": [
+  "data: b0 + 6 train (+2 val) directions at b=3000 only (data/<S>/staged/ss3000)",
+  "N_ISO 2 -> 1: one isotropic compartment f*exp(-b D) with one learned global D (two free exponentials are not identifiable from b0 + one shell)",
+  "responses: dhollander on b0 + b3000 train (2 rows: b0, b3000); the WM kernel is the b3000 row",
+  "LOSSW=inr: mean-b0 target weighted by the per-shell direction count (6), data sum over 6 directions instead of 18",
+  "lobe-loss weights kept at R2b's values. NOT re-calibrated: the x13.1 factor was measured on the 3-shell data term; TODO calibrate with CALIB_GRAD=1 on a converged tw40_ss vs tw40 checkpoint and rescale LAMBDA_DARD / LAMBDA_DSEP if the data-gradient ratio differs from 1",
+  "evaluation refit: 2-tissue MSMT-CSD (WM + CSF), so GM fraction error is not defined"
+ ],
+ "code_dir": "methods/lobeinr_fixed",
+ "predict": "shared/needlet_v14/bridge/predict_bridge.py",
+ "seed": 0,
+ "gpu": true,
+ "env": {
+  "RESPONSE": "dhollander",
+  "N_ISO": 1,
+  "LEARN_R": 0,
+  "CLIP": 0,
+  "LOSS": "mse",
+  "ENC": "fourier",
+  "FOURIER_SIGMA": 4,
+  "FOURIER_N": 5000,
+  "HIDDEN": 1024,
+  "LAYERS": 4,
+  "LR": "3e-4",
+  "B0_FIT": 1,
+  "EPOCHS": 40,
+  "MIN_EPOCHS": 40,
+  "ACT": "silu",
+  "NN_MODE": "inr",
+  "LAMBDA_NN": 1,
+  "LAMBDA_CONT2": 0,
+  "DEC_COMPILE": 0,
+  "NORM": "global",
+  "LOSSW": "inr",
+  "BATCH": 2048,
+  "DEC_K": 3,
+  "DEC_IT": 10,
+  "DEC_REF": 1,
+  "DEC_START": 0,
+  "LAMBDA_DARD": "1.31e-4",
+  "LAMBDA_DSEP": "1.31e-2",
+  "DSEP_DEG": 35,
+  "DEC_VOX": 1024,
+  "DEC_GRAPH": 1
+ },
+ "settings": {
+  "ss3000": {
+   "env": {}
+  }
+ },
+ "code_source": "methods/lobeinr_fixed/{train_tf.py,decomp.py} (decomp md5 9bcd02fc8385d34ffbc49099314df354). The trainer's md5 as run depends only on the host path in its two sys.path lines: d7d894c318863f9bcf10030782a7a553 in the HCP runs, 120ecd67ced95967e2c7d920a840707f in the LA5c runs (la5c/code_steps/r2b/train_tf.py); see la5c/TRAINER_DIFF.md.",
+ "time_solo_minutes": "~25.6 (same lobe-layer cost as R2b; est.)"
+}

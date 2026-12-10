@@ -1,0 +1,215 @@
+% MOCKUP (evaluation update): ablation grid, full + reliable reference, frontier-area fixel readout, 3 primary endpoints.
+% Figure 3: study design. Same drawing conventions as figure2.tex (palette, nm/nt/sh/ttl, white page layer).
+% Compile with: tectonic -X compile figure3_design.tex
+%
+% Content checked against the pipeline (midl_paper/: README.md, subjects.json, runs/, eval/score.py,
+% tracto/, phantom/weak25/data/gt/gt.json) on 2026-11-22.
+%   input     run A = dir95_LR, 95 volumes (6 b0 + 30/29/30 dirs); sp6 input = 6 b0 + per shell 6 fitted + 2 validation
+%             (30 volumes); withheld 22/21/22 = 65 (data_v14/hcp_sub102816/input/sp6/*_indices.txt).
+%   predict   every method writes predicted_full = all 95 volumes of the run-A table (runs/<S>/sp6/*/predicted_full.bval).
+%   readout   MSMT-CSD refit of every prediction (input responses); LobeINR also native fixels from its lobe layer.
+%   reference runs B + C (dir96_LR + dir97_LR), 193 volumes: 12 b0 + 60/61/60 dirs (plots/fig12 d2_meta.json).
+%   phantom   phantom/weak25: angles 20-90 deg (8), ratio 1/3 (bundle B = 25% of the crossing), Watson kappa 8,
+%             Rician SNR 20 (repeat r0 in the plots).
+% Thumbnails (trim/d3_*): held-out subject 102816 (axial slice z = 60, x5 bicubic: input, signal, FA; fODF and fixel
+% patches; d3_tracts = our CST + AF left, tracks_500000_r0, plots/fig12/work/hcp_sub102816/r2_tracts.png), except
+% d3_shell* (dev renders; sp6 indices are identical for every subject). d3_phantom: weak25, 60 deg cell.
+% Single-shell setting: b0 + b = 1000 (6 fitted + 2 validation), two tissues; also scored vs full b = 1000 CSD.
+\documentclass[border=0pt, tikz]{standalone}
+\usetikzlibrary{calc,arrows.meta,positioning,backgrounds}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{fontspec}
+\setmainfont{texgyreheros}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+\pgfdeclarelayer{paper}\pgfsetlayers{paper,background,main}
+\graphicspath{{trim_print/}{trim/}}   % print-resolution copies first
+
+% ---- palette (figure1 / figure2) ----
+\definecolor{ink}{HTML}{2B2B2B}      \definecolor{note}{HTML}{666666}   \definecolor{rule}{HTML}{B8B8B8}
+\definecolor{blueA}{HTML}{2F7487}    \definecolor{orngA}{HTML}{C0702A}  \definecolor{grnA}{HTML}{3F7F4A}
+\definecolor{lavS}{HTML}{9A88C4}     \definecolor{lavA}{HTML}{6E5BA6}   \definecolor{lavC}{HTML}{F1EEF9}
+\definecolor{peachC}{HTML}{FDF0E6}   \definecolor{mintC}{HTML}{EAF4F1}
+% gradient-direction roles (render_shells_style.py)
+\definecolor{dFit}{RGB}{31,58,95}    \definecolor{dVal}{RGB}{107,173,186} \definecolor{dOut}{RGB}{199,204,209}
+% one pastel fill + accent per method
+\definecolor{mA}{HTML}{E39A8F} \definecolor{mAf}{HTML}{F9EBE9}   % MSMT-CSD
+\definecolor{mB}{HTML}{8BB9E3} \definecolor{mBf}{HTML}{EEF5FA}   % INR-MSMT-CSD
+\definecolor{mC}{HTML}{F2B88A} \definecolor{mCf}{HTML}{FCF1E8}   % NeSH
+\definecolor{mD}{HTML}{C98AA2} \definecolor{mDf}{HTML}{FAF1F4}   % NODF
+\definecolor{mE}{HTML}{B99BC4} \definecolor{mEf}{HTML}{FFFFFF}   % SHOREPred (supervised)
+\definecolor{mF}{HTML}{5F9BD3} \definecolor{mFf}{HTML}{DFEBF6}   % LobeINR - lobe layer
+\definecolor{mG}{HTML}{23518F} \definecolor{mGf}{HTML}{D3DCE9}   % LobeINR
+
+\tikzset{
+  nm/.style={font=\fontsize{7.2}{8}\selectfont\bfseries, text=ink, align=center, inner sep=1pt},
+  nt/.style={font=\fontsize{6.2}{7.4}\selectfont, text=note, align=center, inner sep=1pt},
+  sh/.style={font=\fontsize{6}{7}\selectfont, text=note, inner sep=1pt},
+  ttl/.style={font=\fontsize{9.5}{11}\selectfont\bfseries, text=ink, anchor=west, inner sep=0pt},
+  flow/.style={-{Triangle[length=4.2pt,width=4.6pt]}, line width=1.1pt, draw=note!80},
+  arr/.style={-{Stealth[length=3.4pt,width=3.1pt]}, line width=.6pt},
+  dot/.style={circle, minimum size=4pt, inner sep=0pt, fill=#1, draw=#1!70!black, line width=.25pt},
+  tile/.style={fill=white, draw=rule!60, rounded corners=2pt, line width=.35pt},
+  card/.style={fill=lavC, draw=lavS, rounded corners=5pt, line width=.6pt},
+  met/.style={font=\fontsize{6.2}{7.2}\selectfont, text=ink, align=left, inner sep=0pt, text width=2.55cm, anchor=north west, execute at begin node={\hyphenpenalty=10000 \exhyphenpenalty=10000 }},
+}
+% method chip: #1 node name, #2 position, #3 accent, #4 fill, #5 label, #6 extra style
+\newcommand\chip[6]{%
+  \node[minimum width=1.84cm, minimum height=0.30cm, inner sep=0pt, rounded corners=2pt, fill=#4, draw=#3!45, line width=.4pt,
+        font=\fontsize{6.4}{7}\selectfont, text=ink, #6] (#1) at #2 {#5};
+  \fill[#3, rounded corners=1pt] ($(#1.north west)+(0,-0.01)$) rectangle ($(#1.south west)+(0.055,0.01)$);}
+
+\begin{document}
+\begin{tikzpicture}[x=1cm, y=1cm, line join=round]
+
+% ======================= title =======================
+\node[ttl] at (-0.05, 0) {Study design};
+\node[nt, anchor=west] at (2.15,-0.02) {thumbnails: one held-out HCP subject, real data};
+
+% ======================= input: run A =======================
+\def\ry{-1.30}
+\foreach \b/\dx in {b3000/0.30, b2000/0.15, b1000/0.00} {
+  \node[tile, minimum width=0.98cm, minimum height=1.22cm] (s\b) at (0.62+\dx,\ry+\dx) {};
+  \node at (s\b) {\includegraphics[height=1.08cm]{d3_in_\b.png}};
+}
+\node[nm] at (0.77,-2.22) {run A (input)};
+\node[nt] at (0.77,-2.47) {30 of 95 volumes};
+\draw[flow] (1.47,\ry) -- (1.67,\ry);
+
+% three shells
+\foreach \x/\b/\n in {2.26/1000/22, 3.26/2000/21, 4.26/3000/22} {
+  \node at (\x,\ry+0.05) {\includegraphics[height=0.94cm]{d3_shell\b.png}};
+  \node[sh, text=ink] at (\x,\ry-0.70) {b = \b};
+  \node[sh] at (\x,\ry-0.93) {6\,+\,2\,+\,\n};
+}
+\node[sh, anchor=west] (lg) at (1.83,-2.60) {};
+\node[dot=dFit] (d1) at (1.87,-2.60) {}; \node[sh, anchor=west] (t1) at (1.95,-2.60) {fitted};
+\node[dot=dVal, right=6pt of t1] (d2) {}; \node[sh, anchor=west] (t2) at ($(d2.east)+(0.03,0)$) {validation};
+\node[dot=dOut, right=6pt of t2] (d3) {}; \node[sh, anchor=west] (t3) at ($(d3.east)+(0.03,0)$) {withheld};
+\draw[flow] (4.77,\ry) -- (4.97,\ry);
+
+% preprocessing of the kept volumes only (runs B + C separately, same pipeline)
+\node[draw=note!70, fill=white, rounded corners=4pt, line width=.6pt, minimum width=0.90cm, minimum height=1.22cm,
+      inner xsep=2.6pt, inner ysep=1.5pt, align=center, font=\fontsize{5.8}{6.5}\selectfont, text=note] (pq) at (5.47,\ry) {%
+  {\fontsize{6.4}{6.5}\selectfont\bfseries\color{ink}PreQual}\\[1.5pt]
+  MP-PCA\\ denoising\\ topup\\ eddy};
+\node[sh, align=center] at (5.47,{\ry-0.82}) {b0 + fitted\\[-1pt]+ validation};
+\draw[flow] (5.98,\ry) -- (6.18,\ry);
+
+% ======================= methods =======================
+\begin{scope}[xshift=0.65cm]
+\def\ca{6.44}
+\chip{m0}{(\ca,-0.62)}{mA}{mAf}{MSMT-CSD}{minimum width=1.76cm, font=\fontsize{6.0}{7}\selectfont}
+\chip{m1}{(\ca,-1.04)}{mC}{mCf}{NeSH}{minimum width=1.76cm, font=\fontsize{6.0}{7}\selectfont}
+\chip{m2}{(\ca,-1.46)}{mE}{mEf}{SHOREPred}{minimum width=1.76cm, font=\fontsize{6.0}{7}\selectfont, dashed, draw=note}
+\chip{m3}{(\ca,-1.88)}{mB}{mBf}{INR-MSMT-CSD}{minimum width=1.76cm, font=\fontsize{6.0}{7}\selectfont}
+% ablation: lobe layer (rows) x shell weighting (columns)
+\def\gxa{8.51}\def\gxb{9.79}\def\gra{-1.14}\def\grb{-1.64}
+\node[sh, text=ink, align=center] at (\gxa,-0.60) {fixed\\[-1pt]weighting};
+\node[sh, text=ink, align=center] at (\gxb,-0.60) {learned\\[-1pt]weighting};
+\node[sh, text=ink, rotate=90] at (7.49,{(\gra+\grb)/2}) {lobe layer};
+\draw[note!60, line width=.3pt] (7.59,\gra+0.20) -- (7.59,\grb-0.20);
+\node[sh] at (7.73,\gra) {on};
+\node[sh] at (7.73,\grb) {off};
+\chip{g1}{(\gxa,\gra)}{mG}{mGf}{LobeINR\\[-1pt](fixed)}{minimum width=1.24cm, minimum height=0.44cm, align=center, font=\fontsize{6}{6.6}\selectfont}
+\chip{g2}{(\gxb,\gra)}{mG}{mGf}{\bfseries LobeINR}{minimum width=1.24cm, minimum height=0.44cm, align=center, draw=mG, line width=.8pt}
+\chip{g3}{(\gxa,\grb)}{mF}{mFf}{$-$\,lobe layer\\[-1pt](fixed)}{minimum width=1.24cm, minimum height=0.44cm, align=center, font=\fontsize{6}{6.6}\selectfont}
+\chip{g4}{(\gxb,\grb)}{mF}{mFf}{$-$\,lobe layer}{minimum width=1.24cm, minimum height=0.44cm, align=center, font=\fontsize{6}{6.6}\selectfont}
+\node[nt] at (7.97,-2.36) {fit on the sparse scan, one model per subject};
+\node[sh] at (7.97,-2.57) {dashed: supervised, released weights};
+\draw[flow] (10.47,\ry) -- (10.71,\ry);
+\end{scope}
+
+% ======================= readout =======================
+\node[draw=note!70, fill=white, rounded corners=6pt, line width=.7pt, minimum width=3.40cm, minimum height=1.62cm] (ro) at (13.10,\ry) {};
+\node[font=\fontsize{6.4}{7.8}\selectfont, text=ink, align=left, anchor=west] at (11.54,\ry) {%
+  \textbf{predict all 95 volumes}\\[-1pt]
+  {\color{note}\fontsize{6}{7}\selectfont run-A table: 6 b0 + 89 directions}\\[2pt]
+  {\color{orngA}$\rightarrow$ MSMT-CSD refit + fod2fixel}\\[1pt]
+  {\color{orngA}\phantom{$\rightarrow$} (every method)}};
+
+% ======================= five evaluation levels =======================
+\def\ct{-3.02}\def\cbm{-5.80}\def\cw{2.81}
+\foreach \k in {0,...,4} {
+  \pgfmathsetmacro\xa{-0.05+\k*(\cw+0.155)}
+  \draw[card] (\xa,\ct) rectangle ++(\cw,\cbm-\ct);
+  \ifnum\k=3\else\draw[tile] (\xa+0.13,\ct-0.86) rectangle (\xa+\cw-0.13,\ct-2.40);\fi
+  \coordinate (c\k) at (\xa,\ct);
+}
+\def\cardhead#1#2#3{%
+  \node[nm, text=lavA, anchor=west] at ($(c#1)+(0.13,-0.21)$) {#2};
+  \node[met] at ($(c#1)+(0.13,-0.38)$) {#3};}
+\cardhead{0}{1\hspace{5pt}Signal}{NRMSE, SSIM\\ (65 withheld volumes)}
+\cardhead{1}{2\hspace{5pt}Scalar maps}{FA, MD, GM / CSF}
+\cardhead{2}{3\hspace{5pt}fODF}{ACC}
+\cardhead{3}{4\hspace{5pt}Fixels}{F1, false fixels / voxel;\\ recall vs false-fixel curve\\ (threshold sweep);\\ frontier area (0.30--0.55)}
+\cardhead{4}{5\hspace{5pt}Tracts}{bundle Dice, FBC}
+\def\iy{-4.65}\def\ly{-5.60}
+\node at ($(c0)+(0.86,0)+(0,\iy-\ct)$) {\includegraphics[height=1.30cm]{d3_sig_meas.png}};
+\node at ($(c0)+(1.95,0)+(0,\iy-\ct)$) {\includegraphics[height=1.30cm]{d3_sig_ours.png}};
+\node[sh] at ($(c0)+(\cw/2,0)+(0,\ly-\ct)$) {measured $|$ ours, b = 2000};
+\node at ($(c1)+(0.86,0)+(0,\iy-\ct)$) {\includegraphics[height=1.30cm]{d3_fa_ref.png}};
+\node at ($(c1)+(1.95,0)+(0,\iy-\ct)$) {\includegraphics[height=1.30cm]{d3_fa_ours.png}};
+\node[sh] at ($(c1)+(\cw/2,0)+(0,\ly-\ct)$) {FA: reference $|$ ours};
+\node at ($(c2)+(\cw/2,0)+(0,\iy-\ct)$) {\includegraphics[height=1.34cm]{d3_fodf.png}};
+\node[sh] at ($(c2)+(\cw/2,0)+(0,\ly-\ct)$) {reference fODFs};
+% schematic recall vs false-fixel curve (threshold sweep); band = frontier-area window
+\begin{scope}[shift={($(c3)+(0,0)$)}]
+  \draw[tile] (0.13,-1.44) rectangle (\cw-0.13,-2.66);
+  % axes frame: x in [0, 0.8] false fixels / voxel -> [0.42, 2.58]; y in [0,1] -> [-2.38,-1.56]
+  \def\px#1{(0.42+#1*2.70)}
+  \fill[lavS!22] ({0.42+0.30*2.70},-2.38) rectangle ({0.42+0.55*2.70},-1.56);
+  \draw[lavS, line width=.3pt, densely dotted] ({0.42+0.30*2.70},-2.38) -- ++(0,0.82) ({0.42+0.55*2.70},-2.38) -- ++(0,0.82);
+  \node[font=\fontsize{4.8}{5.4}\selectfont, text=lavA, align=center] at ({0.42+0.425*2.70},-2.24) {frontier\\[-1.5pt]area};
+  \draw[note, line width=.35pt] (0.42,-1.56) -- (0.42,-2.38) -- (2.58,-2.38);
+  \foreach \t in {0.30,0.55} \draw[note, line width=.3pt] ({0.42+\t*2.70},-2.38) -- ++(0,-0.04);
+  \draw[mB, line width=.7pt, domain=0:0.8, samples=30, smooth] plot ({0.42+\x*2.70},{-2.38+0.82*(0.78*(1-exp(-3.2*\x)))});
+  \draw[mF, line width=.7pt, domain=0:0.8, samples=30, smooth] plot ({0.42+\x*2.70},{-2.38+0.82*(0.86*(1-exp(-4.6*\x)))});
+  \draw[mG, line width=1.0pt, domain=0:0.8, samples=30, smooth] plot ({0.42+\x*2.70},{-2.38+0.82*(0.93*(1-exp(-6.5*\x)))});
+  \node[font=\fontsize{4.6}{5}\selectfont, text=note, rotate=90] at (0.29,-1.97) {weak recall};
+  \node[font=\fontsize{4.6}{5}\selectfont, text=note, anchor=north, inner sep=0pt] at (1.50,-2.42) {false fixels / voxel};
+\end{scope}
+\node at ($(c4)+(\cw/2,0)+(0,\iy-\ct)$) {\includegraphics[height=1.34cm]{d3_tracts.png}};
+\node[sh] at ($(c4)+(\cw/2,0)+(0,\ly-\ct)$) {ours: CST + AF};
+
+% what each level is compared with
+\draw[blueA, line width=.5pt] ($(c0)+(0.10,\cbm-\ct-0.12)$) -- ++(0,-0.07) -- ($(c0)+(\cw-0.10,\cbm-\ct-0.19)$) -- ++(0,0.07);
+\node[sh, text=blueA, anchor=north] at ($(c0)+(\cw/2,\cbm-\ct-0.23)$) {vs withheld run-A volumes};
+\draw[ink, line width=.5pt] ($(c1)+(0.10,\cbm-\ct-0.12)$) -- ++(0,-0.07) -- ($(c4)+(\cw-0.10,\cbm-\ct-0.19)$) -- ++(0,0.07);
+\node[sh, text=ink, anchor=north] at ($(c1)!.5!(c4)+(\cw/2,\cbm-\ct-0.23)$) {vs full and reliable reference};
+
+% ======================= data: reference, subjects, statistics =======================
+\def\ty{-6.50}
+\node[nm, anchor=west] at (0.00,\ty) {Reference};
+\node[nt, anchor=north west, align=left] at (0.00,\ty-0.17) {%
+  {\color{ink}\bfseries Full reference:} runs B + C (181 directions)\\
+  preprocessed apart from A, same pipeline\\
+  $\rightarrow$ MSMT-CSD + fod2fixel, DTI\\
+  same session, never trained on\\ b = 1000 setting: also CSD on b0 + 60};
+\node[nt, anchor=north west, align=left] (relref) at (0.00,\ty-1.50) {%
+  {\color{ink}\bfseries Reliable reference:}\\
+  fod2fixel on B alone and on C alone;\\
+  keep fixels found in both ($\leq$\,20°)};
+\node[sh, anchor=north west, text=orngA, font=\fontsize{5.8}{6.8}\selectfont\itshape] at (0.00,\ty-2.32) {only about a third of weak 45--60° fibers reproduce};
+% B \cap C glyph
+\begin{scope}[shift={(4.45,\ty-1.92)}]
+  \begin{scope}\clip (0,0) circle (0.16); \fill[lavS!55] (0.19,0) circle (0.16);\end{scope}
+  \draw[note, line width=.4pt] (0,0) circle (0.16) (0.19,0) circle (0.16);
+  \node[font=\fontsize{4.8}{5}\selectfont, text=ink] at (-0.07,0) {B};
+  \node[font=\fontsize{4.8}{5}\selectfont, text=ink] at (0.26,0) {C};
+  \node[font=\fontsize{5}{5.6}\selectfont, text=note] at (0.095,-0.27) {B\,$\cap$\,C};
+\end{scope}
+\node[nm, anchor=west] at (5.55,\ty) {Subjects};
+\node[nt, anchor=north west, align=left] at (5.55,\ty-0.17) {HCP 3T\\ 1 development subject: all tuning\\
+  10 held-out subjects: all results\\ (SHOREPred 8)\\ also b = 1000 only: b0 + 6 + 2};
+\node[nm, anchor=west] at (9.40,\ty) {Statistics};
+\node[nt, anchor=north west, align=left] at (9.40,\ty-0.17) {3 primary endpoints (frontier area, Holm):\\
+  E1\ vs INR-MSMT-CSD, all weak (full ref.)\\
+  E2\ vs INR-MSMT-CSD, 45--60° (reliable ref.)\\
+  E3\ vs LobeINR (fixed), all weak (full ref.)\\
+  exact paired Wilcoxon, n = 10; secondary: BH-FDR};
+
+\begin{pgfonlayer}{paper}
+  \fill[white] ([shift={(-3pt,-3pt)}]current bounding box.south west) rectangle ([shift={(3pt,3pt)}]current bounding box.north east);
+\end{pgfonlayer}
+\end{tikzpicture}
+\end{document}

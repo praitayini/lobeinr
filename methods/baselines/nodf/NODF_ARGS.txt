@@ -1,0 +1,1 @@
+--select voxel --n-bo 10 --bo-epochs 2000 --bo-slab 3 --epochs 2000 --readout posterior

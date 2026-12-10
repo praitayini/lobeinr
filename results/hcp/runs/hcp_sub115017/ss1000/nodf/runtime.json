@@ -1,0 +1,1 @@
+{"method": "nodf", "subject": "hcp_sub115017", "setting": "ss1000", "protocol": "faithful_v1", "n_bo": 10, "bo_epochs": 2000, "bo_slab": 3, "shells": "1000", "rc": 0, "gpu_wall_seconds": 4185, "finished": "2026-12-06T16:46:04-05:00"}

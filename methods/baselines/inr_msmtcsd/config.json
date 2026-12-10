@@ -1,0 +1,27 @@
+{
+ "method": "inr_msmtcsd",
+ "label": "INR-MSMT-CSD (Hendriks 2025)",
+ "upstream": "github.com/tomhend/MSMT-CSD_INR @ 60afcc8dc9d0f270dbee3f34990a4a7fbb7d4ed5 (third_party/MSMT-CSD_INR)",
+ "runner": "methods/baselines/inr_msmtcsd/run_inr.py multi -> methods/baselines/inr_msmtcsd/inr_msmtcsd.py (same as the held-out runs)",
+ "config": {
+  "fourier_sigma": 4,
+  "fourier_n": 5000,
+  "layers": 4,
+  "hidden": 1024,
+  "act": "relu",
+  "lmax": 8,
+  "lr": 0.0001,
+  "sched": "StepLR 0.99/epoch",
+  "epochs": 30,
+  "batch": 500,
+  "responses": "dhollander WM/GM/CSF on b0 + train (runs/<S>/<T>/msmt_csd)",
+  "loss_patch": "upstream b0 weight (n_dirs-1)/2 per baselines_v9/inr_msmtcsd.py docstring"
+ },
+ "seed": 0,
+ "seeds_dev": [
+  0,
+  1
+ ],
+ "gpu": true,
+ "time_solo_minutes": "11.6 (dev, runtime_v14.json compute_seconds 729)"
+}

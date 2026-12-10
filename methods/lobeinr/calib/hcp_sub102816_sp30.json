@@ -1,0 +1,14 @@
+{
+ "subject": "hcp_sub102816",
+ "setting": "sp30",
+ "g_data": 0.00118171,
+ "checkpoint": "$MP/runs/hcp_sub102816/sp30/tw40/train/checkpoints/best_model.pt",
+ "log": "$MP/phase2/calib/work/hcp_sub102816/sp30/train.log",
+ "rule": "methods/r2b_ss/calibrate.sh: lobe weights = R2b (1.31e-4, 1.31e-2) x g_T / g_sp6; g = mean |d data/d f|, 100 steps, LR 1e-12",
+ "g_data_sp6": 0.0002767764,
+ "ratio": 4.269547548129104,
+ "lobe_weights": {
+  "LAMBDA_DARD": 0.0005593,
+  "LAMBDA_DSEP": 0.05593
+ }
+}
