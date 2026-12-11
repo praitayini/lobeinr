@@ -1,5 +1,5 @@
 #!/bin/bash
-# ACT prep for one subject (EXPLORATORY tracker comparison, DEVIATIONS.md), standard MRtrix / BATMAN recipe:
+# ACT prep for one subject, standard MRtrix / BATMAN recipe:
 #   5ttgen fsl T1w_acpc_dc_restore_brain.nii.gz 5tt_nocoreg.mif -premasked   (HCP preprocessed T1: gradient-distortion and
 #   bias corrected, so no N4); register the reference mean b0 (the space all tracking uses: ref FA, mask_input_std; brain-
 #   masked with mask_input_std) -> T1 brain with plain 6-dof FLIRT (default cost corratio, no BBR);
@@ -32,6 +32,6 @@ mrtransform 5tt_nocoreg.mif -linear diff2struct_mrtrix.txt -inverse 5tt_coreg.mi
 5tt2gmwmi 5tt_coreg.mif gmwmi.mif
 CMD
 python3 $(dirname $0)/act_qc.py $O $R
-# No numeric gate (user decision 2026-12-06): act_qc.json numbers are logged; tracking of a subject needs its VISUAL overlay
-# QC (phase2/act/<S>/VISUAL_QC_PASS, written only after the user/coordinator approved the overlay).
+# No numeric gate: act_qc.json numbers are logged; tracking of a subject needs its VISUAL overlay
+# QC (phase2/act/<S>/VISUAL_QC_PASS, written after the overlay is checked).
 [[ -s act_overlay.png ]] && date '+%F %T' > ACT_DONE

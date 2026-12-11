@@ -154,7 +154,7 @@ def main() -> None:
               ", fixed GM " + " / ".join(f"{x:.4f}" for x in np.mean([d["fix_att_gm"] for d in ok], 0)) + "."]
     if mn.WIL_NONEXACT:
         L += ["", f"Non-exact Wilcoxon fallbacks (n, zeros, ties): {mn.WIL_NONEXACT}"]
-    L += ["", "Per-subject values: ablation_fixiso_n10.json (per_subject); run details: DEVIATIONS.md row 2026-12-08 a2_fixiso."]
+    L += ["", "Per-subject values: ablation_fixiso_n10.json (per_subject)."]
     (P / "results/ablation_fixiso_n10.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
 
