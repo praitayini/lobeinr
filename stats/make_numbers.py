@@ -13,7 +13,7 @@ fixels / voxel; weak recall at INR's false/vox) are no longer primary: they are 
 PHASE 2 (re-preprocessed HCP): inputs under MIDL_MP (default results/hcp: results/, results_refb/, runs/nodf runtime,
 subjects.json). Tractography: final protocol (final_act2m: iFOD2 + ACT + GMWMI, 2M, 40-250 mm,
 one tractogram; FBC one draw), read from results/<S>/sp6/<run>/tracto_final.json (mean.all_dice / focus_dice, fbc.mean,
-tractseg.dice_mean, tdi_dice_per_bundle). The old protocol-v2 tracto.json / fbc.json files are never read.
+tractseg.dice_mean, tdi_dice_per_bundle).
 Macro names: \\n<Group><Method><Metric>, letters only (LaTeX), e.g. \\nMainOursACCzero, \\nFullINRNRMSEbThree,
 \\nSingleNeSHFone, \\nPrimaryFalseP. Methods: MSMT, INR, NoLobe (TW40), Ours (R2b), NeSH, NODF; single shell: NeSH, NODF, INR, Ours.
 LA5c clinical cohort (\\nLA...): read from the la5c_nodenoise JSONs that RESULTS.md sections 8-10 and the ext/ tables are
@@ -74,7 +74,7 @@ def load(S, T, run, kind="metrics", root="results"):
     if run == "nodf" and not nodf_ok(S, T):
         return None   # missing or pre-faithful NODF fit: pending ("--") in the paper
     if TRACTO_PENDING and kind == "tracto":
-        return None   # tractography pending (old protocol-v2 500k tracto.json files must not be read)
+        return None   # tractography pending: only tracto_final.json is read
     p = MP / root / S / T / run / ("tracto_final.json" if kind == "tracto" else f"{kind}.json")
     if not p.exists():
         return None
@@ -1058,7 +1058,7 @@ def main():
             if key in adjs:
                 put(f"n{grp}SP{key}P", fmt_p(h, n_), f"Ours vs SHOREPred {grp} ({T}) {key}: Wilcoxon, BH q within the SP family")
     xs = {lab: {b: [] for b in (2000, 3000)} for lab in ("Ours", "SP")}
-    for S in ["hcp_sub100610"]:   # dev subject only (user decision); Ours uses hcp_sub102816's WM response
+    for S in ["hcp_sub100610"]:   # dev subject only; Ours uses hcp_sub102816's WM response
         for lab, run in (("Ours", "x1000_r2b_ss"), ("SP", "x1000_shorepred")):
             m = load(S, "sp6", run, root="sweep/shorepred_x/results")
             for b in (2000, 3000):

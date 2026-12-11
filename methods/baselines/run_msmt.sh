@@ -1,7 +1,7 @@
 #!/bin/bash
 # Voxel-wise MSMT-CSD baseline (CPU) on a staged setting (= methods/common/run_msmt.sh with a FIXED WM lmax):
 #   multi-shell : experiments/baselines_v9/msmt_csd.py --wm-lmax L (dhollander WM/GM/CSF on b0 + train; dwi2fod msmt_csd
-#                 -lmax L,0,0; predicted_full at all dirs). Main row: msmt_csd = L 8 (MRtrix default; user decision);
+#                 -lmax L,0,0; predicted_full at all dirs). Main row: msmt_csd = L 8 (MRtrix default);
 #                 appendix: msmt_csd_l4 = L 4. (The paper picked L from 4/6/8 by validation PSNR; not used here.)
 #   single-shell: experiments/baselines_v14/p0_v14.py --vols bt (2-tissue WM + CSF on b0 + train, -lmax 8,0)
 # Usage: run_msmt.sh <S> <T> [name=msmt_csd] [L=8]

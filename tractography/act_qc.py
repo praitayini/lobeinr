@@ -1,4 +1,4 @@
-"""ACT QC for one subject: numbers (logged in act_qc.json, NOT a gate since the user decision of 2026-12-06) and the
+"""ACT QC for one subject: numbers (logged in act_qc.json, not a gate) and the
 5tt_coreg / GMWMI overlay on the reference b0 and FA (act_overlay.png) for the VISUAL QC. Usage: act_qc.py <act dir> <ref dir>"""
 import json, sys
 import nibabel as nib, numpy as np

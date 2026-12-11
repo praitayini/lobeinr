@@ -1,5 +1,5 @@
 #!/bin/bash
-# FINAL TRACKING PROTOCOL ("final_act2m"; user-approved 2026-12-06; supersedes iFOD2 500k protocol v2):
+# TRACKING PROTOCOL ("final_act2m"):
 #   tckgen <fod> tracks.tck -algorithm iFOD2 -act act/<S>/5tt_coreg.mif -backtrack -seed_gmwmi act/<S>/gmwmi.mif
 #          -select 2000000 -minlength 40 -maxlength 250   (no -cutoff / -angle: MRtrix defaults, cutoff 0.1 x 0.5 = 0.05 with
 #          ACT, angle 45 deg for iFOD2; no -mask), MRTRIX_RNG_SEED 20261110, one tractogram per fODF.
@@ -7,11 +7,11 @@
 #        reference = ref/fod/wmfod.nii.gz, tracked with the same command.
 #   scoring: tractography/score_tracks.py vs the reference tracked with the same command (per-bundle TDI Dice on the 72 NEW
 #   reference TractSeg bundles, focus mean, wrong-route, off-mask, length, turn60); FBC 1 draw (n 20000, seed 20261121,
-#   threshold 0.125, ref mask_input_std); TractSeg bundle segmentation Dice of the refit peaks (as protocol v2).
+#   threshold 0.125, ref mask_input_std); TractSeg bundle segmentation Dice of the refit peaks.
 #   -> results/<S>/<T>/<M>/tracto_final.json. Citations: Hendriks 2025 (iFOD2, GMWMI, 2M), Smith 2012 (ACT, backtracking),
 #   Wasserthal 2018 + Yu 2024 (40-250 mm), MRtrix3 defaults.
 # Stages: tsref <S> (reference TractSeg with endings, if missing) | ref <S> | run <S> <T> <M> (tckgen, score, TractSeg; FBC
-#   deferred, user decision) | fbc <S> <T> <M> (the 1 FBC draw, after every tractogram of every subject is tracked and scored)
+#   run separately) | fbc <S> <T> <M> (the 1 FBC draw, after every tractogram of every subject is tracked and scored)
 set -uo pipefail
 source "$(dirname "$0")/../config.sh"; lobeinr_env
 export CUDA_VISIBLE_DEVICES=
